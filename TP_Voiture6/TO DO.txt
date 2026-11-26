@@ -1,0 +1,7 @@
+Reprendre le codage des classes avec cette fois-ci la gestion
+d'agrégation : les roues et le moteur sont partageables 
+et peuvent se monter et se démonter d'une voiture.
+Apporter les modifications dans les attributs (pointeurs)
+coder les méthodes monter(...) et demonter(...) dans la classe CVoiture
+Le constructeur et le destructeur de la classe CVoiture appelleront
+ces méthodes.
