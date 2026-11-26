@@ -1,8 +1,8 @@
 /******************************************************************************
  * Nom du fichier : voiture.h
- * Rôle          : Déclaration de la classe Cvoiture
- * Auteur        : BTS CIEL
- * Version       : 2.0
+ * Rôle          : Déclaration de la classe Cvoiture (agrégation moteur + roues)
+ * Auteur        : Dallencourt Gaëtan
+ * Version       : 3.0
  * Compilation   : g++ -Wall -pedantic -std=c++11
  ******************************************************************************/
 
@@ -12,6 +12,7 @@
 #include <string>
 #include "roue.h"
 #include "moteur.h"
+#include "carrosserie.h"
 
 class Cvoiture
 {
@@ -20,12 +21,21 @@ private:
     std::string modele;     // Modèle de la voiture
     int vitesse;            // Vitesse actuelle de la voiture (km/h)
 
-    CMoteur moteur;         // Composition : Un moteur associé à la voiture
-    CRoue Roues[4];         // Composition : Tableau contenant les 4 roues
+    CMoteur* moteur;        // Agrégation : moteur partagé (non possédé)
+    CRoue* Roues[4];        // Agrégation : 4 roues partagées (non possédées)
 
 public:
-    Cvoiture(std::string ma, std::string mo, float cyl, int puiss, std::string carb);
+    Cvoiture(std::string ma, std::string mo, CMoteur* m = nullptr,
+             CRoue* r0 = nullptr, CRoue* r1 = nullptr, CRoue* r2 = nullptr, CRoue* r3 = nullptr);
     ~Cvoiture();
+
+    void monter(CMoteur* m);
+    void monter(CRoue* r, int index);
+    void monter(CRoue* r0, CRoue* r1, CRoue* r2, CRoue* r3);
+
+    void demonterMoteur();
+    void demonterRoue(int index);
+    void demonter();
 
     void demarrer();
     void arreter();
@@ -33,6 +43,7 @@ public:
     void ralentir(int v);
     void afficher() const;
     void afficherRoues() const;
+    
 };
 
 #endif

@@ -9,25 +9,25 @@
 
 int main()
 {
-    // 1. Instanciation d'une voiture (ex: Peugeot 308, moteur 1.6L, 120ch, Essence)
-    Cvoiture maVoiture("Peugeot", "308", 1.6f, 120, "Essence");
+    CMoteur moteur16(1.6f, 120, "Essence");
+    CRoue r0(16, "Michelin", 2.2f);
+    CRoue r1(16, "Michelin", 2.2f);
+    CRoue r2(16, "Michelin", 2.2f);
+    CRoue r3(16, "Michelin", 2.2f);
 
-    // 2. Affichage initial
+    Cvoiture maVoiture("Peugeot", "308", &moteur16, &r0, &r1, &r2, &r3);
     maVoiture.afficher();
 
-    // 3. Démarrage du véhicule
     maVoiture.demarrer();
-
-    // 4. Accélération
     maVoiture.accelerer(50);
-
-    // 5. Ralentissement
     maVoiture.ralentir(20);
-
-    // 6. Arrêt de la voiture
     maVoiture.arreter();
 
-    // Affichage final avant la destruction des objets
+    // Exemple de démontage puis remontage d'une roue
+    r0.crever();
+    maVoiture.demonterRoue(0);
+    CRoue roueSecours(16, "Continental", 2.5f);
+    maVoiture.monter(&roueSecours, 0);
     maVoiture.afficher();
 
     return 0;
